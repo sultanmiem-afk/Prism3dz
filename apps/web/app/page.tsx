@@ -153,7 +153,7 @@ export default function LandingPage(): JSX.Element {
           <p>
             Code is MIT licensed. Third-party licences of the shipped app:{' '}
             {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- a static text file, not a Next.js page. */}
-            <a className={linkClass} href="/THIRD_PARTY_NOTICES.txt">
+            <a className={linkClass} href={`${process.env.NEXT_PUBLIC_STUDIO_BASE_PATH ?? ''}/THIRD_PARTY_NOTICES.txt`}>
               THIRD_PARTY_NOTICES.txt
             </a>
             .
