@@ -44,7 +44,10 @@ export default function nextConfig(phase: string): NextConfig {
     ...(staticExport ? { output: 'export', trailingSlash: true } : {}),
     pageExtensions,
     // The generation client's base: the build-time URL, else the server build's own route; '' = no gateway (static).
-    env: { NEXT_PUBLIC_EKZA_GEN_GATEWAY: gatewayUrl !== '' ? gatewayUrl : staticExport ? '' : '/api/gen' },
+    env: {
+      NEXT_PUBLIC_EKZA_GEN_GATEWAY: gatewayUrl !== '' ? gatewayUrl : staticExport ? '' : '/api/gen',
+      NEXT_PUBLIC_STUDIO_ANDROID_EXPORT: process.env.STUDIO_ANDROID_EXPORT === '1' ? '1' : '0',
+    },
     // M7 G-b: the app's Content-Security-Policy on every response of a server build (static exports: a meta tag).
     ...(staticExport
       ? {}
