@@ -41,7 +41,7 @@ export default function nextConfig(phase: string): NextConfig {
   // Throws on a non-https gateway URL: the build stops instead of shipping a policy that allows it.
   const csp = buildCsp({ dev, gatewayOrigin: gatewayOrigin(gatewayUrl), header: true });
   return {
-    ...(staticExport ? { output: 'export' } : {}),
+    ...(staticExport ? { output: 'export', trailingSlash: true } : {}),
     pageExtensions,
     // The generation client's base: the build-time URL, else the server build's own route; '' = no gateway (static).
     env: { NEXT_PUBLIC_EKZA_GEN_GATEWAY: gatewayUrl !== '' ? gatewayUrl : staticExport ? '' : '/api/gen' },
