@@ -142,5 +142,11 @@ export function redirectScript(haloEntry: boolean): string {
   return `(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')return;var q=new URLSearchParams(location.search);if(q.get('${CHOOSER_PARAM}')==='1')return;${read}var r=c==='autorig'?'${ENTRY_ROUTES.autorig}':c==='studio'?'${ENTRY_ROUTES.studio}':${fallback}q.delete('${CHOOSER_PARAM}');var s=q.toString();location.replace(r+(s?'?'+s:''))}catch(e){}})();`;
 }
 
-/** The inline script `/` renders (`HALO_ENTRY` decides which rule). */
-export const REDIRECT_SCRIPT = redirectScript(HALO_ENTRY);
+/** Android's first-run route: use the full Pro editor while the touch shell's Android startup is investigated. */
+export const ANDROID_EXPORT = process.env.NEXT_PUBLIC_STUDIO_ANDROID_EXPORT === '1';
+
+const ANDROID_REDIRECT_SCRIPT =
+  "(function(){try{var q=new URLSearchParams(location.search);q.delete('chooser');var s=q.toString();location.replace('/editor'+(s?'?'+s:''))}catch(e){}})()";
+
+/** The inline script `/` renders: Android opens Pro; the web build keeps its normal Halo-first entry. */
+export const REDIRECT_SCRIPT = ANDROID_EXPORT ? ANDROID_REDIRECT_SCRIPT : redirectScript(HALO_ENTRY);
