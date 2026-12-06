@@ -44,6 +44,7 @@ jobs:
         run: pnpm run build
         env:
           STUDIO_STATIC_EXPORT: "1"
+          STUDIO_ANDROID_EXPORT: "1"
 
       - name: Verify exported Studio entry points
         run: |
