@@ -40,7 +40,9 @@ export interface EntryStorage {
 }
 
 /** The route each choice opens. */
-export const ENTRY_ROUTES = { autorig: '/autorig', studio: '/editor', halo: '/app' } as const satisfies Readonly<
+const ROUTE_BASE_PATH = (process.env.NEXT_PUBLIC_STUDIO_BASE_PATH ?? '').replace(/\/$/, '');
+
+export const ENTRY_ROUTES = { autorig: `${ROUTE_BASE_PATH}/autorig`, studio: `${ROUTE_BASE_PATH}/editor`, halo: `${ROUTE_BASE_PATH}/app` } as const satisfies Readonly<
   Record<EntryChoice, string>
 >;
 
