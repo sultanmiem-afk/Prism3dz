@@ -1,0 +1,9 @@
+{
+  "appId": "io.prism3dz.studio",
+  "appName": "Prism3dz",
+  "webDir": "../apps/web/out",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
