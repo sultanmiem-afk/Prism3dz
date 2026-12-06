@@ -40,13 +40,16 @@ export default function nextConfig(phase: string): NextConfig {
   ];
   // Throws on a non-https gateway URL: the build stops instead of shipping a policy that allows it.
   const csp = buildCsp({ dev, gatewayOrigin: gatewayOrigin(gatewayUrl), header: true });
+  const basePath = (process.env.STUDIO_BASE_PATH ?? '').replace(/\/$/, '');
   return {
+    ...(basePath ? { basePath } : {}),
     ...(staticExport ? { output: 'export', trailingSlash: true } : {}),
     pageExtensions,
     // The generation client's base: the build-time URL, else the server build's own route; '' = no gateway (static).
     env: {
       NEXT_PUBLIC_EKZA_GEN_GATEWAY: gatewayUrl !== '' ? gatewayUrl : staticExport ? '' : '/api/gen',
       NEXT_PUBLIC_STUDIO_ANDROID_EXPORT: process.env.STUDIO_ANDROID_EXPORT === '1' ? '1' : '0',
+      NEXT_PUBLIC_STUDIO_BASE_PATH: basePath,
     },
     // M7 G-b: the app's Content-Security-Policy on every response of a server build (static exports: a meta tag).
     ...(staticExport
